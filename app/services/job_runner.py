@@ -8,7 +8,7 @@ from app.services.alignment_service import align_segments
 from app.services.ffmpeg_service import chunk_audio, convert_to_mp3
 from app.services.transcript_assembler import assemble_transcript
 from app.services.transcription_service import transcribe_chunk
-from app.services.translation_service import translate_segments
+from app.services.translation_service import translate_segments, translate_title
 from app.services.youtube_audio import download_audio
 from app.storage.cache_store import has_cache
 from app.storage.jobs_store import get_job, update_job
@@ -104,12 +104,15 @@ def _process_job(job_id: str) -> None:
         if _is_cancelled(job_id):
             return
 
-        # 6 — Align timestamps
+        # 6 — Translate title
+        title_en = translate_title(job.get("title", ""))
+
+        # 7 — Align timestamps
         update_job(job_id, {"stage": "assembling", "progress": 0.90})
         all_segments = align_segments(all_segments)
 
-        # 7 — Assemble and persist
-        transcript = assemble_transcript(video_id, all_segments)
+        # 8 — Assemble and persist
+        transcript = assemble_transcript(video_id, all_segments, title_en=title_en)
         save_transcript(video_id, transcript)
         update_job(job_id, {"status": "complete", "stage": None, "progress": 1.0})
 

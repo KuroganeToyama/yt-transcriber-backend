@@ -57,6 +57,29 @@ def _smooth_batch(batch: list[dict], client: openai.OpenAI) -> list[dict]:
     return [{**seg, "en": improvements.get(i, seg["en"])} for i, seg in enumerate(batch)]
 
 
+def translate_title(title: str) -> str:
+    """Translate a Japanese video title to English. Returns empty string if title is empty."""
+    if not title:
+        return ""
+    client = _get_client()
+    response = client.chat.completions.create(
+        model="gpt-4o",
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "Translate the following Japanese YouTube video title into natural English. "
+                    "Return only the translated title, nothing else."
+                ),
+            },
+            {"role": "user", "content": title},
+        ],
+        temperature=0.3,
+        max_tokens=200,
+    )
+    return response.choices[0].message.content.strip()
+
+
 def translate_segments(segments: list[dict], smooth: bool = True) -> list[dict]:
     client = _get_client()
     translated: list[dict] = []

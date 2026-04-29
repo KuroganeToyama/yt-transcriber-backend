@@ -1,4 +1,4 @@
-def assemble_transcript(video_id: str, segments: list[dict]) -> dict:
+def assemble_transcript(video_id: str, segments: list[dict], title_en: str = "") -> dict:
     assembled: list[dict] = []
     for i, seg in enumerate(segments):
         assembled.append(
@@ -12,6 +12,7 @@ def assemble_transcript(video_id: str, segments: list[dict]) -> dict:
         )
     return {
         "videoId": video_id,
+        "titleEn": title_en,
         "status": "complete",
         "segments": assembled,
     }
