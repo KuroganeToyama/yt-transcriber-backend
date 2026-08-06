@@ -4,8 +4,8 @@ def assemble_transcript(video_id: str, segments: list[dict], title_en: str = "")
         assembled.append(
             {
                 "id": f"seg_{i + 1:04d}",
-                "start": round(seg["start"], 3),
-                "end": round(seg["end"], 3),
+                "start": round(seg["start"]),
+                "end": round(seg["end"]),
                 "jp": seg.get("jp", ""),
                 "en": seg.get("en", ""),
             }

@@ -19,8 +19,10 @@ def transcribe_chunk(audio_path: str, offset: float) -> list[dict]:
     for seg in response.segments:
         segments.append(
             {
-                "start": seg.start + offset,
-                "end": seg.end + offset,
+                # store as integer milliseconds — avoids float drift when
+                # offsets accumulate across many chunks in long videos
+                "start": round((seg.start + offset) * 1000),
+                "end": round((seg.end + offset) * 1000),
                 "jp": seg.text.strip(),
             }
         )
