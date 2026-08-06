@@ -12,7 +12,7 @@ def assemble_transcript(video_id: str, segments: list[dict], title_en: str = "")
         )
     return {
         "videoId": video_id,
-        "titleEn": title_en,
+        "title_en": title_en,
         "status": "complete",
         "segments": assembled,
     }
