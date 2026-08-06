@@ -54,7 +54,16 @@ def get_job_endpoint(job_id: str):
     job = get_job(job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
-    return job
+    return {
+            "jobId": job["jobId"],
+            "videoId": job["videoId"],
+            "state": {
+                "status": job["status"],
+                "stage": job["stage"],
+                "progress": job["progress"],
+                "error": job["error"],
+            },
+        }
 
 
 @router.post("/{job_id}/cancel")
